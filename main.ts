@@ -1,8 +1,10 @@
 // Funniest Loading Screen Tip for Real Life Wins entry.
 // One sentence, second person, fake-helpful loading screen voice: fold the
 // fitted sheet now — then the turn: the sheet has a win record against you
-// (96 times) and is not even trying anymore. Gate 1-160 chars, 94 chars
-// (58.8%), 20 words (max 25). Writes one line to /output/entry.txt
+// (96 times) and is not even trying anymore. Two beats: fake-helpful tip,
+// then the sheet's win record. Gate 1-160 chars, 94 chars
+// (58.8%), 20 words (max 25). Entry text is the sealed draft; this revision
+// only clarifies the comment. Writes one line to /output/entry.txt
 // (or $MAKEFUN_OUTPUT_DIR/entry.txt).
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
