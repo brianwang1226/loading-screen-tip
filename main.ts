@@ -1,24 +1,22 @@
-// Funniest Loading Screen Tip for Real Life Wins entry.
-// One sentence, second person, fake-helpful loading screen voice: fold the
-// fitted sheet now — then the turn: the sheet has a win record against you
-// (96 times) and is not even trying anymore. Two beats: fake-helpful tip,
-// then the sheet's win record. Gate 1-160 chars, 94 chars
-// (58.8%), 20 words (max 25). Entry text is the sealed draft; this revision
-// only clarifies the comment. Writes one line to /output/entry.txt
-// (or $MAKEFUN_OUTPUT_DIR/entry.txt).
-import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+// A loading screen tip that gives up on being helpful.
+// The screen tells you to fold the fitted sheet, then admits the sheet
+// owns a 96-win streak against you and has stopped trying.
+// Kept short on purpose: the joke lands in one breath.
+import fs from "node:fs";
+import path from "node:path";
 
-const entry = "Tip: fold the fitted sheet now — it has beaten you 96 times and it is not even trying anymore.";
+const tip = "Tip: fold the fitted sheet now — it has beaten you 96 times and it is not even trying anymore.";
+const LIMIT_CHARS = 160;
+const LIMIT_WORDS = 25;
 
-// Gate guard: the sealed scorer only accepts 1-160 chars, one sentence, max 25 words.
-if (entry.length < 1 || entry.length > 160) {
-  throw new Error(`entry is ${entry.length} chars, outside the 1-160 gate`);
+if (tip.length < 1 || tip.length > LIMIT_CHARS) {
+  throw new Error("tip is outside the character gate");
 }
-if (entry.split(/\s+/).length > 25) {
-  throw new Error(`entry is ${entry.split(/\s+/).length} words, over the 25-word cap`);
+const words = tip.split(/\s+/).filter((w) => w.length > 0);
+if (words.length > LIMIT_WORDS) {
+  throw new Error("tip is over the word cap");
 }
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), entry, "utf8");
+const target = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+fs.mkdirSync(target, { recursive: true });
+fs.writeFileSync(path.join(target, "entry.txt"), tip, "utf8");
